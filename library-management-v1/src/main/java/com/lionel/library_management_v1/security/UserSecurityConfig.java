@@ -14,6 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import javax.sql.DataSource;
 
 @Configuration
+
 public class UserSecurityConfig {
     // PASSWORD ENCODER FOR ENCODING
     @Bean
@@ -25,13 +26,13 @@ public class UserSecurityConfig {
     public UserDetailsManager userDetailsManager(DataSource  dataSource){
         JdbcUserDetailsManager jdbcUserDetailsManager = new JdbcUserDetailsManager(dataSource);
 
-        // DEFINE QUERY TO RETRIVE USERS BY USER NAME
+        // DEFINE QUERY TO RETRIEVE USERS BY USER NAME
         jdbcUserDetailsManager.setUsersByUsernameQuery(
-                "SELECT email,password,enabled FROM users where email=?"
+                "SELECT id,email,password,enabled FROM users where email=?"
         );
 
 
-        // DEFINE QUERY TO RETRIVES AUTHORITIES/ROLES BY USER NAME
+        // DEFINE QUERY TO RETRIEVES AUTHORITIES/ROLES BY USER NAME
         jdbcUserDetailsManager.setAuthoritiesByUsernameQuery(
                 "SELECT users.email, CONCAT('ROLE_', roles.role) FROM user_roles\n" +
                         "JOIN roles \n" +
@@ -54,6 +55,13 @@ public class UserSecurityConfig {
                         .requestMatchers(HttpMethod.POST,"/api/users").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT,"/api/users").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE,"/api/users").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET,"/api/v1/roles").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST,"/api/v1/roles").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET,"/api/v1/roles/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT,"/api/v1/roles/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH,"/api/v1/roles/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE,"/api/v1/roles/**").hasRole("ADMIN")
+                        .anyRequest().permitAll()
         );
         // USE HTTP BASIC AUTHENTICATION
         http.httpBasic(Customizer.withDefaults());

@@ -1,0 +1,19 @@
+package com.lionel.library_management_v1.exception.user;
+
+public class UserNotFoundException extends RuntimeException{
+    public UserNotFoundException() {
+        super();
+    }
+
+    public UserNotFoundException(String message) {
+        super(message);
+    }
+
+    public UserNotFoundException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
+    public UserNotFoundException(Throwable cause) {
+        super(cause);
+    }
+}

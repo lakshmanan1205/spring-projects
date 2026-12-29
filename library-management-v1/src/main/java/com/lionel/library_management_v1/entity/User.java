@@ -1,8 +1,10 @@
 package com.lionel.library_management_v1.entity;
 
+import com.lionel.library_management_v1.enumns.FacultyVerification;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 
 // 1. DEFINE ENTITY
@@ -12,7 +14,7 @@ public class User {
     // 2. DEFINE ID
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    @NotNull(message = "User ID cannot be Empty")
+    @Column(name = "id")
     private Integer id;
 
     @Column(name = "user_name")
@@ -32,13 +34,25 @@ public class User {
     private String email;
 
     @Column(name = "wallet_amount")
-    @NotNull(message = "Enter Valid Amount")
+    // @NotNull(message = "Enter Valid Amount")
     @Min(value = 0, message = "Enter valid Amount")
-    private int amount;
+    private BigDecimal amount;
 
     @Column(name = "enabled")
     @NotNull(message = "Enter valid status")
     private boolean enabled;
+
+    @Column(name = "is_registration_completed")
+    private boolean isRegistrationCompleted;
+
+    @Column(name = "institution_name")
+    private String institutionName;
+
+    @Column(name = "employee_id")
+    private String employeeId;
+
+    @Column(name = "faculty_verification")
+    private FacultyVerification facultyVerification;
 
     @Column(name = "created_at")
     @NotNull(message = "Enter valid created_at")
@@ -48,14 +62,11 @@ public class User {
     @NotNull(message = "Enter valid updated_at")
     private Instant updatedAt;
 
-//    @Column(name = "created_by")
     @NotNull(message = "Enter valid created_by")
-//    private Integer createdBy;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
     private User createdBy;
 
-//    @Column(name = "updated_by")
     @NotNull(message = "Enter valid updated_by")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "updated_by")
@@ -65,7 +76,7 @@ public class User {
     public User() {
     }
 
-    public User(Integer id, String userName, String password, String email, int amount, boolean enabled, Instant createdAt, Instant updatedAt, User createdBy, User updatedBy) {
+    public User(Integer id, String userName, String password, String email, BigDecimal amount, boolean enabled,Instant createdAt, Instant updatedAt, User createdBy, User updatedBy) {
         this.id = id;
         this.userName = userName;
         this.password = password;
@@ -76,6 +87,15 @@ public class User {
         this.updatedAt = updatedAt;
         this.createdBy = createdBy;
         this.updatedBy = updatedBy;
+    }
+
+    public User(Integer id, String userName, String password, String email, BigDecimal amount, boolean enabled) {
+        this.id = id;
+        this.userName = userName;
+        this.password = password;
+        this.email = email;
+        this.amount = amount;
+        this.enabled = enabled;
     }
 
     // 4. DEFINE GETTERS AND SETTERS
@@ -111,11 +131,11 @@ public class User {
         this.email = email;
     }
 
-    public int getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(int amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 
@@ -125,6 +145,38 @@ public class User {
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
+    }
+
+    public boolean isRegistrationCompleted() {
+        return isRegistrationCompleted;
+    }
+
+    public void setRegistrationCompleted(boolean registrationCompleted) {
+        isRegistrationCompleted = registrationCompleted;
+    }
+
+    public String getInstitutionName() {
+        return institutionName;
+    }
+
+    public void setInstitutionName(String institutionName) {
+        this.institutionName = institutionName;
+    }
+
+    public String getEmployeeId() {
+        return employeeId;
+    }
+
+    public void setEmployeeId(String employeeId) {
+        this.employeeId = employeeId;
+    }
+
+    public FacultyVerification getFacultyVerification() {
+        return facultyVerification;
+    }
+
+    public void setFacultyVerification(FacultyVerification facultyVerification) {
+        this.facultyVerification = facultyVerification;
     }
 
     public Instant getCreatedAt() {
@@ -161,6 +213,7 @@ public class User {
 
     // 5. DEFINE toString()
 
+
     @Override
     public String toString() {
         return "User{" +
@@ -170,10 +223,12 @@ public class User {
                 ", email='" + email + '\'' +
                 ", amount=" + amount +
                 ", enabled=" + enabled +
+                ", isRegistrationCompleted=" + isRegistrationCompleted +
+                ", institutionName='" + institutionName + '\'' +
+                ", employeeId='" + employeeId + '\'' +
+                ", facultyVerification=" + facultyVerification +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +
-//                ", createdBy=" + createdBy +
-//                ", updatedBy=" + updatedBy +
                 '}';
     }
 }
